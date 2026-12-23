@@ -7,9 +7,9 @@
 
 | No | Full Name | Matric No. | Role | Modules Owned |
 |----|-----------|------------|------|---------------|
-| 1 | Farhan Affan | [MATRIC] | A: Authentication & Profile Lead | Login/Register, Profile, Licence Upload, Firebase setup, Navigation & Theme |
-| 2 | Fazwan [FULL NAME] | [MATRIC] | B: Car Catalogue Lead | Car Listing, Search & Filter, Car Details, Admin Car Management |
-| 3 | Idham [FULL NAME] | [MATRIC] | C: Booking & Reservation Lead | Date Selection, Price Calculation, Double-booking Prevention, My Bookings, QR Receipt |
+| 1 | Farhan Affan bin S Salahudin | 2310215 | A: Authentication & Profile Lead | Login/Register, Profile, Licence Upload, Firebase setup, Navigation & Theme |
+| 2 | Mohamad Fazwan bin Fadzli | 2317181 | B: Car Catalogue Lead | Car Listing, Search & Filter, Car Details, Admin Car Management |
+| 3 | Idham Zakwan bin Mat Yazi | 2318121 | C: Booking & Reservation Lead | Date Selection, Price Calculation, Double-booking Prevention, My Bookings, QR Receipt |
 
 ### Task Division
 
