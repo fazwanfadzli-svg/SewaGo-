@@ -1,287 +1,195 @@
-# SewaGo: Car Rental Booking App
+# SewaGo — Car Rental Booking App
 
 > INFO 4335 Mobile Application Development | Final Group Project | Semester 1, 2026/2027
 > Kulliyyah of Information and Communication Technology, IIUM
 
+---
+
 ## 1. Group Members
 
-| No | Full Name | Matric No. | Role | Modules Owned |
-|----|-----------|------------|------|---------------|
-| 1 | Farhan Affan bin S Salahudin | 2310215 | A: Authentication & Profile Lead | Login/Register, Profile, Licence Upload, Firebase setup, Navigation & Theme |
-| 2 | Mohamad Fazwan bin Fadzli | 2317181 | B: Car Catalogue Lead | Car Listing, Search & Filter, Car Details, Admin Car Management |
-| 3 | Idham Zakwan bin Mat Yazi | 2318121 | C: Booking & Reservation Lead | Date Selection, Price Calculation, Double-booking Prevention, My Bookings, QR Receipt |
+| No | Full Name | Matric No. | Role | Module Owned |
+|----|-----------|------------|------|--------------|
+| 1 | Farhan Affan bin S Salahudin | 2310215 | **A — Authentication & Profile Lead** | Login/Register, User Profile, Driving Licence Upload, Firebase setup, App Navigation & Theme |
+| 2 | Mohamad Fazwan bin Fadzli | 2317181 | **B — Car Catalogue Lead** | Car Listing, Search & Filter, Car Details, Admin Car Management (Add/Edit/Delete + image upload) |
+| 3 | Idham Zakwan bin Mat Yazi | 2318121 | **C — Booking & Reservation Lead** | Date Selection, Price Calculation, Double-booking Prevention, My Bookings, QR Receipt |
 
 ### Task Division
 
 | Task | Farhan (A) | Fazwan (B) | Idham (C) |
-|------|:---:|:---:|:---:|
+|------|:----------:|:----------:|:---------:|
 | Firebase project & app setup | ✅ | | |
 | go_router navigation & app theme | ✅ | | |
 | Firebase Authentication (email/password) | ✅ | | |
 | Register / Login / Forgot Password screens | ✅ | | |
-| Profile screen, profile photo & licence upload | ✅ | | |
-| `AuthProvider` + `users` collection | ✅ | | |
+| Profile screen + profile photo & licence upload (Storage) | ✅ | | |
+| `AuthProvider` / `UserProvider` | ✅ | | |
 | Car listing screen (GridView) | | ✅ | |
-| Search & filter | | ✅ | |
+| Search & filter (type, price, seats, transmission) | | ✅ | |
 | Car detail screen with image gallery | | ✅ | |
-| Admin: add / edit / delete car + image upload | | ✅ | |
-| `CarProvider` + `cars` collection | | ✅ | |
-| Booking form | | | ✅ |
+| Admin: add / edit / delete car + image upload (Storage) | | ✅ | |
+| `CarProvider` + `cars` Firestore collection | | ✅ | |
+| Booking form (pickup/return date, location) | | | ✅ |
 | Total price calculation | | | ✅ |
-| Double-booking prevention | | | ✅ |
-| My Bookings screen (view, cancel) | | | ✅ |
+| Overlapping booking check | | | ✅ |
+| My Bookings screen (status, cancel) | | | ✅ |
 | QR booking receipt | | | ✅ |
-| `BookingProvider` + `bookings` collection | | | ✅ |
+| `BookingProvider` + `bookings` Firestore collection | | | ✅ |
 | README, testing & integration | ✅ | ✅ | ✅ |
+
+---
 
 ## 2. Project Title
 
 **SewaGo: A Mobile Car Rental Booking Application for Students and Local Travellers**
 
+---
+
 ## 3. Introduction
 
 ### Problem Statement
+Renting a car in Malaysia, especially for university students, is still largely handled through WhatsApp messages, phone calls, and social media posts. This creates several problems:
 
-Many small car rentals in Malaysia, including those used by university students, take bookings through WhatsApp, phone calls and social media. This causes:
-
-- **No real-time availability.** Customers must ask the owner if a car is free and wait for a reply.
-- **Double bookings.** Manual records can lead to one car being promised to two customers.
-- **Unclear pricing.** Customers have to work out the total cost themselves.
-- **Scattered records.** There is no clear history of past and upcoming bookings.
+- **No real-time availability.** Customers must message the owner to ask whether a car is free on a certain date, and often wait hours for a reply.
+- **Double bookings.** Owners who track bookings manually (in notebooks or chat history) sometimes promise the same car to two customers.
+- **Unclear pricing.** Customers have to calculate the total cost themselves, which leads to disputes.
+- **Scattered records.** Neither the customer nor the owner has a clean history of past and upcoming bookings.
 
 ### Motivation
-
-Many IIUM students rent cars to return to their hometowns, attend events or travel during semester breaks. A dedicated app removes the back-and-forth messaging and keeps a reliable record of every booking.
+Many IIUM students rent cars to go back to their hometowns, attend events, or travel during semester breaks. A simple, dedicated booking app removes the back-and-forth messaging and gives both customers and rental owners a reliable record of every booking.
 
 ### Relevance
+SewaGo falls under the **Business** and **Tourism** domains. It digitises a common small-business process using Flutter and Firebase. The app is Shariah-compliant: pricing is transparent with no hidden fees, payment is not interest-based, and all content and imagery are appropriate.
 
-SewaGo falls under the Business and Tourism domains. It digitises a common small-business process using Flutter and Firebase. It is Shariah-compliant: pricing is transparent with no hidden fees, there are no interest-based charges, and all content and imagery are appropriate.
+---
 
 ## 4. Objectives
 
-1. Allow users to register, log in and reset their password using Firebase Authentication.
-2. Display all available cars with images, specifications and daily price, with filtering by four criteria (type, price, seats, transmission) and search by name or brand.
-3. Calculate and show the total price for a chosen date range before the user confirms.
-4. Reject 100% of bookings whose dates overlap an existing confirmed booking for the same car.
-5. Allow users to view and cancel their bookings, and show a QR receipt for each confirmed booking.
-6. Allow an admin to add, edit and delete cars, including uploading car images.
+1. To allow users to **register and log in securely** using Firebase Authentication.
+2. To display **all available cars** with images, specifications, and daily rental price, with search and filtering by at least **four criteria** (car type, price range, seats, transmission).
+3. To allow users to **book a car for a chosen date range** and see the **total price calculated automatically** before confirming.
+4. To **prevent double bookings** by rejecting any booking whose dates overlap with an existing confirmed booking for the same car.
+5. To let users **view, track, and cancel** their bookings, and show a **QR code receipt** for each confirmed booking.
+6. To allow an admin to **add, edit, and delete cars**, including uploading car images to Firebase Storage.
+
+---
 
 ## 5. Target Users
 
-**Primary users (customers)**
-- IIUM and other university students in the Klang Valley who need a car for short trips, balik kampung or events.
+### Primary Users — Customers
+- IIUM students and university students in the Klang Valley who need a car for short trips, balik kampung, or events.
 - Local travellers and families looking for an affordable daily rental.
 
-**Secondary users (admin / rental owner)**
-- Small car rental owners who want to manage their car list in one place.
+### Secondary Users — Admin / Rental Owner
+- Small car rental business owners who need to manage their fleet and see incoming bookings without tracking them manually.
+
+---
 
 ## 6. Features & Functionalities
 
-### Module A: Authentication & Profile (Farhan)
-
+### Module A — Authentication & Profile (Farhan)
 | Feature | Description | Key Widgets / Components |
 |---------|-------------|--------------------------|
-| Register | Name, email, phone, password with validation | `Form`, `TextFormField` |
-| Login | Email/password with error messages | `Form`, `ElevatedButton`, `SnackBar` |
-| Forgot Password | Sends a reset email | `TextFormField`, `AlertDialog` |
-| Profile | View/edit name and phone, upload photo | `CircleAvatar`, `image_picker` |
-| Licence Upload | Licence photo required before first booking | `image_picker`, Firebase Storage |
-| Navigation & Theme | Bottom navigation bar and consistent colours | `go_router`, `ThemeData`, `NavigationBar` |
+| Register | Create account with name, email, phone, password; form validation | `Form`, `TextFormField`, validators |
+| Login | Email/password login; error messages for wrong credentials | `Form`, `ElevatedButton`, `SnackBar` |
+| Forgot Password | Sends reset email via Firebase Auth | `TextFormField`, `AlertDialog` |
+| Profile | View/edit name and phone; upload profile photo | `CircleAvatar`, `image_picker` |
+| Driving Licence Upload | Upload a photo of driving licence, required before first booking | `image_picker`, Firebase Storage |
+| Navigation & Theme | Bottom navigation bar, go_router routes, consistent colour scheme | `go_router`, `ThemeData`, `NavigationBar` |
 
-### Module B: Car Catalogue (Fazwan)
-
+### Module B — Car Catalogue (Fazwan)
 | Feature | Description | Key Widgets / Components |
 |---------|-------------|--------------------------|
-| Car Listing | Grid of cars with image, name and daily price | `GridView.builder`, `Card`, `cached_network_image` |
-| Search | By name or brand | `SearchBar` |
-| Filter | Type, price range, seats, transmission | `ChoiceChip`, `RangeSlider`, bottom sheet |
-| Car Details | Image gallery, specs, price, Book Now | `PageView`, `Row`, `Column` |
-| Manage Cars (admin) | Add, edit, delete, upload multiple images | `Form`, `image_picker`, Firebase Storage |
+| Car Listing | Grid of cars with image, name, price per day | `GridView.builder`, `Card`, `cached_network_image` |
+| Search | Search cars by name/brand | `TextField`, `SearchBar` |
+| Filter | Filter by type (Sedan, Hatchback, MPV, SUV), price range, seats, transmission | `ChoiceChip`, `RangeSlider`, `BottomSheet` |
+| Car Details | Image gallery, specs (seats, fuel, transmission), price, "Book Now" button | `PageView`, `Row`, `Column`, `Icon` |
+| Admin: Manage Cars | Add/edit/delete car with form + multiple image upload | `Form`, `image_picker`, Firebase Storage |
 
-### Module C: Booking & Reservation (Idham)
-
+### Module C — Booking & Reservation (Idham)
 | Feature | Description | Key Widgets / Components |
 |---------|-------------|--------------------------|
-| Select Dates | Booked dates are greyed out | `table_calendar` |
-| Booking Form | Pickup location and time, notes | `Form`, `DropdownButtonFormField`, `showTimePicker` |
-| Price Summary | Days × daily price, counting both pickup and return dates | `ListTile`, `intl` |
-| Double-booking Check | Each car date can be reserved only once | Firestore transaction |
-| My Bookings | Upcoming / Completed / Cancelled tabs | `TabBar`, `ListView.builder` |
-| QR Receipt | QR code of the booking ID for pickup verification | `qr_flutter` |
+| Select Dates | Pick pickup and return dates; booked dates are greyed out | `table_calendar` |
+| Booking Form | Pickup location, time, notes; validation | `Form`, `DropdownButtonFormField`, `TimePicker` |
+| Price Summary | Days × price per day = total, shown before confirming | `ListTile`, `intl` (currency/date formatting) |
+| Double-booking Check | Query Firestore for overlapping bookings before saving | Firestore query |
+| My Bookings | Tabs for Upcoming / Completed / Cancelled; cancel upcoming bookings | `TabBar`, `ListView.builder` |
+| QR Receipt | QR code containing booking ID for pickup verification | `qr_flutter` |
 
-**Payment:** simulated only ("Pay at counter"). No payment gateway and no interest-based late charges.
+### Payment Note
+Payment is **simulated** ("Pay at counter" / mock confirmation). No real payment gateway is used, and no interest-based late charges are applied.
+
+---
 
 ## 7. UI Mock-up
 
-Low-fidelity wireframes of the key screens.
+High-fidelity mock-ups of the 8 key screens. Theme: navy (`#0F1B3D`) and orange (`#C2410C`), font Plus Jakarta Sans, Material Design 3 components.
 
-### 7.1 Login
-```
-+-------------------------+
-|         SewaGo          |
-|   Sewa kereta, mudah    |
-|                         |
-|  [ Email              ] |
-|  [ Password      (eye)] |
-|         Forgot password?|
-|  [        LOGIN       ] |
-|                         |
-|  No account? Register   |
-+-------------------------+
-```
+<table>
+<tr>
+<td align="center"><img src="docs/mockups/01_login.png" width="200" alt="1. Login"><br><b>1. Login</b></td>
+<td align="center"><img src="docs/mockups/02_home.png" width="200" alt="2. Home / Car Listing"><br><b>2. Home / Car Listing</b></td>
+<td align="center"><img src="docs/mockups/03_car_details.png" width="200" alt="3. Car Details"><br><b>3. Car Details</b></td>
+<td align="center"><img src="docs/mockups/04_booking.png" width="200" alt="4. Booking"><br><b>4. Booking</b></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/mockups/05_my_bookings.png" width="200" alt="5. My Bookings"><br><b>5. My Bookings</b></td>
+<td align="center"><img src="docs/mockups/06_qr_receipt.png" width="200" alt="6. QR Receipt"><br><b>6. QR Receipt</b></td>
+<td align="center"><img src="docs/mockups/07_profile.png" width="200" alt="7. Profile"><br><b>7. Profile</b></td>
+<td align="center"><img src="docs/mockups/08_admin_add_car.png" width="200" alt="8. Admin: Add Car"><br><b>8. Admin: Add Car</b></td>
+</tr>
+</table>
 
-### 7.2 Home / Car Listing
-```
-+-------------------------+
-| Hi, Farhan              |
-| [ Search car     ] [=]  |
-| [All] [Sedan] [MPV] ... |
-| +---------+ +---------+ |
-| |  [img]  | |  [img]  | |
-| | Myvi    | | Bezza   | |
-| | RM90/day| | RM80/day| |
-| +---------+ +---------+ |
-|-------------------------|
-| Home  Bookings  Profile |
-+-------------------------+
-```
+| Screen | Owner | Description |
+|--------|-------|-------------|
+| 1. Login | Farhan (A) | Email/password login with validation, link to Register and Forgot Password |
+| 2. Home / Car Listing | Fazwan (B) | Search bar, filter button, category chips, GridView of available cars |
+| 3. Car Details | Fazwan (B) | Image gallery, specs (seats, transmission, fuel, luggage), description, pickup location, Book Now |
+| 4. Booking | Idham (C) | Calendar with booked dates blocked, pickup location and time, automatic total price |
+| 5. My Bookings | Idham (C) | Tabs for Upcoming / Completed / Cancelled, status badges, View QR and Cancel |
+| 6. QR Receipt | Idham (C) | QR code with booking ID and full booking summary for pickup verification |
+| 7. Profile | Farhan (A) | Profile photo, driving licence upload and status, edit profile, admin access, logout |
+| 8. Admin: Add Car | Fazwan (B) | Car form with multiple image upload, type, seats, transmission, price, description |
 
-### 7.3 Car Details
-```
-+-------------------------+
-| <                       |
-|  [      car image     ] |
-|         * o o           |
-| Perodua Myvi 1.5 AV     |
-| RM90 / day              |
-| 5 seats | Auto | RON95  |
-| Description ........... |
-|  [      BOOK NOW      ] |
-+-------------------------+
-```
-
-### 7.4 Booking
-```
-+-------------------------+
-| < Book Perodua Myvi     |
-|      January 2027       |
-|  S  M  T  W  T  F  S    |
-|                 1  2    |
-|  3  4  5  6 [7][8][9]   |
-| 10 11 12 XX XX 15 16    |
-| XX = already booked     |
-| Pickup: [KL Sentral  v] |
-| Time:   [10:00 AM    v] |
-| 3 days x RM90           |
-| Total:           RM270  |
-|  [  CONFIRM BOOKING   ] |
-+-------------------------+
-```
-
-### 7.5 My Bookings
-```
-+-------------------------+
-| My Bookings             |
-| [Upcoming][Done][Cancel]|
-| +---------------------+ |
-| | [img] Myvi          | |
-| | 7-9 Jan 2027        | |
-| | RM270 - Confirmed   | |
-| | [View QR] [Cancel]  | |
-| +---------------------+ |
-|-------------------------|
-| Home  Bookings  Profile |
-+-------------------------+
-```
-
-### 7.6 QR Receipt
-```
-+-------------------------+
-| < Booking Receipt       |
-|       [ QR CODE ]       |
-|    Booking #SG2X91K     |
-| Car:    Perodua Myvi    |
-| Dates:  7-9 Jan 2027    |
-| Pickup: KL Sentral      |
-| Total:  RM270           |
-| Show this at pickup.    |
-+-------------------------+
-```
-
-### 7.7 Profile
-```
-+-------------------------+
-| Profile                 |
-|        ( photo )        |
-|      Farhan Affan       |
-|    farhan@email.com     |
-| Phone:   01x-xxxxxxx    |
-| Licence: Uploaded       |
-| [ Re-upload licence   ] |
-| [ Edit Profile        ] |
-| [ Manage Cars (admin) ] |
-| [ Logout              ] |
-|-------------------------|
-| Home  Bookings  Profile |
-+-------------------------+
-```
-
-### 7.8 Admin: Add Car
-```
-+-------------------------+
-| < Add New Car           |
-| [img] [img] [ + ]       |
-| Name:      [__________] |
-| Brand:     [__________] |
-| Type:      [Sedan    v] |
-| Seats:     [5        v] |
-| Fuel:      [RON95    v] |
-| Trans:     (o)Auto ( )Man|
-| Price/day: [RM _______] |
-| Description: [________] |
-|  [      SAVE CAR      ] |
-+-------------------------+
-```
+---
 
 ## 8. Architecture / Technical Design
 
 ### Tech Stack
-
 | Layer | Technology |
 |-------|------------|
 | Framework | Flutter (Dart), Material Design 3 |
-| State Management | Provider (`ChangeNotifier`) |
-| Navigation | go_router (named routes + auth redirect) |
+| State Management | **Provider** (`ChangeNotifier`) |
+| Navigation | **go_router** (named routes + auth redirect) |
 | Backend | Firebase Authentication, Cloud Firestore, Firebase Storage |
 
 ### Why Provider?
+Provider is officially recommended in the Flutter docs, is simple enough for all three members to learn quickly, and lets each module own its own `ChangeNotifier` (`AuthProvider`, `CarProvider`, `BookingProvider`) so members can work in parallel without conflicting.
 
-Provider is listed in the Flutter state management docs, is simple enough for all members to learn quickly, and lets each module own its own `ChangeNotifier` (`AuthProvider`, `CarProvider`, `BookingProvider`), so members can work in parallel.
-
-### External Packages
-
+### External Packages (pub.dev)
 | Package | Purpose | Module |
 |---------|---------|--------|
 | `provider` | State management | All |
-| `go_router` | Navigation | A |
+| `go_router` | Navigation & routing | A |
 | `firebase_core`, `firebase_auth`, `cloud_firestore`, `firebase_storage` | Firebase services | All |
-| `image_picker` | Pick images | A, B |
-| `cached_network_image` | Load and cache car images | B |
-| `table_calendar` | Calendar with blocked dates | C |
-| `qr_flutter` | QR receipt | C |
-| `intl` | Date and currency formatting | C |
+| `image_picker` | Pick images from gallery/camera | A, B |
+| `cached_network_image` | Load & cache car images | B |
+| `table_calendar` | Booking calendar with blocked dates | C |
+| `qr_flutter` | Generate QR receipt | C |
+| `intl` | Date & currency formatting | C |
 
 ### Folder Structure
-
 ```
 lib/
 ├── main.dart
 ├── app.dart                    # MaterialApp.router + theme
 ├── core/
-│   ├── router/app_router.dart  # (A)
-│   ├── theme/app_theme.dart    # (A)
-│   └── utils/validators.dart
-├── models/                     # user, car, booking
+│   ├── router/app_router.dart  # go_router config (A)
+│   ├── theme/app_theme.dart    # colours, text styles (A)
+│   └── utils/validators.dart   # shared form validators
+├── models/
+│   ├── user_model.dart
+│   ├── car_model.dart
+│   └── booking_model.dart
 ├── services/
 │   ├── auth_service.dart       # (A)
 │   ├── storage_service.dart    # shared image upload
@@ -292,40 +200,44 @@ lib/
 │   ├── car_provider.dart       # (B)
 │   └── booking_provider.dart   # (C)
 ├── screens/
-│   ├── auth/                   # (A)
-│   ├── profile/                # (A)
-│   ├── cars/                   # (B)
-│   ├── admin/                  # (B)
-│   └── booking/                # (C)
-└── widgets/                    # car_card, booking_card, buttons, fields
+│   ├── auth/      login, register, forgot_password      (A)
+│   ├── profile/   profile, edit_profile                 (A)
+│   ├── cars/      car_list, car_detail                  (B)
+│   ├── admin/     manage_cars, car_form                 (B)
+│   └── booking/   booking_form, my_bookings, receipt    (C)
+└── widgets/
+    ├── car_card.dart
+    ├── booking_card.dart
+    ├── primary_button.dart
+    └── custom_text_field.dart
 ```
 
 ### Widget Tree (simplified)
-
 ```
 SewaGoApp (MultiProvider)
-└── MaterialApp.router
-    ├── /login          → LoginScreen
-    ├── /register       → RegisterScreen
-    ├── /forgot         → ForgotPasswordScreen
-    └── ShellRoute      → MainShell (NavigationBar)
-        ├── /home       → CarListScreen
-        │   ├── /car/:id     → CarDetailScreen
-        │   └── /book/:id    → BookingFormScreen
-        ├── /bookings   → MyBookingsScreen
+└── MaterialApp.router (go_router)
+    ├── /login            → LoginScreen
+    ├── /register         → RegisterScreen
+    └── ShellRoute        → MainShell (NavigationBar)
+        ├── /home         → CarListScreen
+        │   └── /car/:id  → CarDetailScreen
+        │       └── /book/:id → BookingFormScreen
+        ├── /bookings     → MyBookingsScreen
         │   └── /receipt/:id → ReceiptScreen
-        └── /profile    → ProfileScreen
-            └── /admin/cars  → ManageCarsScreen (admin only)
+        └── /profile      → ProfileScreen
+            └── /admin/cars → ManageCarsScreen (admin only)
 ```
 
+---
+
 ## 9. Data Model
+
+Firestore uses three top-level collections.
 
 ```mermaid
 erDiagram
     USERS ||--o{ BOOKINGS : makes
-    CARS ||--o{ BOOKINGS : "is booked in"
-    CARS ||--o{ BOOKED_DATES : reserves
-    BOOKINGS ||--|{ BOOKED_DATES : holds
+    CARS  ||--o{ BOOKINGS : "is booked in"
 
     USERS {
         string uid PK
@@ -334,16 +246,16 @@ erDiagram
         string phone
         string photoUrl
         string licenceUrl
-        string role "customer or admin"
+        string role "customer | admin"
         timestamp createdAt
     }
     CARS {
         string carId PK
         string name
         string brand
-        string type "Sedan, Hatchback, MPV, SUV"
+        string type "Sedan | Hatchback | MPV | SUV"
         int seats
-        string transmission "Auto or Manual"
+        string transmission "Auto | Manual"
         string fuel
         double pricePerDay
         string description
@@ -360,15 +272,10 @@ erDiagram
         timestamp returnDate
         string pickupLocation
         string pickupTime
-        string notes
         int totalDays
         double totalPrice
-        string status "confirmed or cancelled"
+        string status "pending | confirmed | completed | cancelled"
         timestamp createdAt
-    }
-    BOOKED_DATES {
-        string date PK "yyyy-MM-dd"
-        string bookingId FK
     }
 ```
 
@@ -376,7 +283,6 @@ erDiagram
 ```
 users/{uid}
 cars/{carId}
-cars/{carId}/bookedDates/{yyyy-MM-dd}
 bookings/{bookingId}
 ```
 
@@ -388,83 +294,81 @@ cars/{carId}/{imageIndex}.jpg
 ```
 
 ### Double-booking Rule
+A new booking for a car is rejected if any existing booking for the same `carId` with status `confirmed` or `pending` satisfies:
 
-Each booked day of a car is stored as one document in `bookedDates`. A booking runs in a single Firestore transaction:
+```
+existing.pickupDate <= new.returnDate  AND  existing.returnDate >= new.pickupDate
+```
 
-1. Read the `bookedDates` document for every selected day.
-2. If any of them exists, reject the booking.
-3. Otherwise, create the booking and all the date documents together.
-
-This stops two users who book at the same moment from both succeeding. Cancelling a booking deletes its date documents. The calendar reads only `bookedDates`, so customers do not see other customers' booking details.
-
-A confirmed booking is shown as **Completed** once its return date has passed.
+---
 
 ## 10. Flowchart / Sequence Diagram
 
 ### User Navigation Flow
-
 ```mermaid
 flowchart TD
     A([App Launch]) --> B{Logged in?}
-    B -- No --> C[Login]
+    B -- No --> C[Login Screen]
     C --> C1[Register]
     C --> C2[Forgot Password]
     C1 --> C
-    C2 --> C
-    C -- Success --> D[Home: Car Listing]
-    B -- Yes --> D
+    C -- Success --> D
+    B -- Yes --> D[Home: Car Listing]
     D --> E[Search / Filter]
     E --> D
     D --> F[Car Details]
     F --> G{Licence uploaded?}
     G -- No --> H[Profile: Upload Licence]
     H --> F
-    G -- Yes --> I[Select Dates and Location]
-    I --> K[Price Summary]
-    K --> L[Confirm Booking]
-    L --> J{Dates still free?}
+    G -- Yes --> I[Booking: Select Dates & Location]
+    I --> J{Dates available?}
     J -- No --> I
-    J -- Yes --> M[QR Receipt]
+    J -- Yes --> K[Price Summary]
+    K --> L[Confirm Booking]
+    L --> M[QR Receipt]
     M --> N[My Bookings]
     N --> O{Cancel?}
-    O -- Yes --> P[Status = cancelled, dates released]
+    O -- Yes --> P[Status = cancelled]
     D --> Q[Profile]
-    Q -- Admin only --> S[Manage Cars]
+    Q --> R{Admin?}
+    R -- Yes --> S[Manage Cars: Add / Edit / Delete]
 ```
 
 ### Booking Sequence Diagram
-
 ```mermaid
 sequenceDiagram
     actor U as User
     participant App as SewaGo App
     participant BP as BookingProvider
     participant FS as Cloud Firestore
-    U->>App: Select car, dates and pickup location
-    App->>BP: createBooking()
-    BP->>FS: Start transaction, read selected dates
-    FS-->>BP: Date documents
-    alt Any date already booked
-        BP-->>App: Car not available
-        App-->>U: SnackBar "Dates already booked"
-    else All dates free
-        BP->>FS: Write booking and date documents
-        FS-->>BP: Success
-        BP-->>App: bookingId
+
+    U->>App: Select car, dates & pickup location
+    App->>BP: createBooking(carId, dates)
+    BP->>FS: Query bookings where carId = X and status in [pending, confirmed]
+    FS-->>BP: Existing bookings
+    BP->>BP: Check date overlap
+    alt Dates overlap
+        BP-->>App: Error: car not available
+        App-->>U: Show SnackBar "Dates already booked"
+    else Dates free
+        BP->>FS: Add booking document (status: confirmed)
+        FS-->>BP: bookingId
+        BP-->>App: Booking success
         App-->>U: Show QR receipt
     end
 ```
 
+---
+
 ## 11. References
 
-1. Flutter Documentation: https://docs.flutter.dev
-2. Flutter State Management Options: https://docs.flutter.dev/data-and-backend/state-mgmt/options
-3. Firebase for Flutter: https://firebase.google.com/docs/flutter/setup
-4. Firebase Authentication: https://firebase.google.com/docs/auth
-5. Cloud Firestore: https://firebase.google.com/docs/firestore
-6. Firestore Transactions: https://firebase.google.com/docs/firestore/manage-data/transactions
-7. Firebase Storage: https://firebase.google.com/docs/storage
-8. pub.dev packages: https://pub.dev
-9. Material Design 3: https://m3.material.io
-10. GitHub Markdown Guide: https://docs.github.com/en/get-started/writing-on-github
-11. Mermaid Diagram Syntax: https://mermaid.js.org
+1. Flutter Documentation — https://docs.flutter.dev
+2. Flutter State Management Options — https://docs.flutter.dev/data-and-backend/state-mgmt/options
+3. Firebase for Flutter — https://firebase.google.com/docs/flutter/setup
+4. Firebase Authentication — https://firebase.google.com/docs/auth
+5. Cloud Firestore — https://firebase.google.com/docs/firestore
+6. Firebase Storage — https://firebase.google.com/docs/storage
+7. pub.dev packages: [provider](https://pub.dev/packages/provider), [go_router](https://pub.dev/packages/go_router), [image_picker](https://pub.dev/packages/image_picker), [table_calendar](https://pub.dev/packages/table_calendar), [qr_flutter](https://pub.dev/packages/qr_flutter), [intl](https://pub.dev/packages/intl), [cached_network_image](https://pub.dev/packages/cached_network_image)
+8. Material Design 3 — https://m3.material.io
+9. GitHub Markdown Guide — https://docs.github.com/en/get-started/writing-on-github
+10. Mermaid Diagram Syntax — https://mermaid.js.org
